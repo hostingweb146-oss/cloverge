@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Clover Ge | ហាងលក់ផលិតផល</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #3d5240;
+      --green-dark: #2a3a2c;
+      --green-light: #546857;
+      --cream: #f0ebe0;
+      --cream-dark: #ddd6c5;
+      --gold: #c9a96e;
+      --white: #faf8f4;
+      --text: #1e2b1f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kantumruy Pro', sans-serif !important;}
+
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      max-width: 430px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP NAV ── */
+    .nav {
+      background: var(--green-dark);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--cream);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--cream-dark);
+      opacity: .5;
+    }
+    .nav-name {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--cream);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .nav-icons { display: flex; gap: 18px; align-items: center; }
+    .nav-icons button {
+      background: none; border: none; cursor: pointer;
+      color: var(--cream); font-size: 20px; padding: 2px;
+      position: relative;
+    }
+    .cart-badge {
+      position: absolute; top: -4px; right: -6px;
+      background: var(--gold); color: var(--green-dark);
+      font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: sans-serif;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--green);
+      padding: 36px 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(201,169,110,.12) 0%, transparent 70%);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase;
+      border: 1px solid rgba(201,169,110,.4);
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px; color: var(--cream);
+      line-height: 1.15; font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p {
+      font-size: 13px; color: rgba(240,235,224,.75);
+      line-height: 1.7; margin-bottom: 22px;
+    }
+    .hero-btns { display: flex; gap: 10px; }
+    .btn-primary {
+      background: var(--gold); color: var(--green-dark);
+      border: none; padding: 12px 22px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 13px; font-weight: 600;
+      border-radius: 4px; cursor: pointer;
+      flex: 1; letter-spacing: .5px;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: #d4b07a; }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream); border: 1px solid rgba(240,235,224,.4);
+      padding: 12px 18px; font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 13px; border-radius: 4px; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--cream); }
+
+    /* ── LOCATION STRIP ── */
+    .location-strip {
+      background: var(--green-dark);
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      font-size: 12px; color: var(--cream-dark);
+    }
+    .location-strip a {
+      color: var(--gold); text-decoration: none; font-weight: 600;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-head {
+      padding: 28px 20px 16px;
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 600; color: var(--green-dark);
+    }
+    .section-head a {
+      font-size: 11px; color: var(--green-light);
+      text-decoration: none; letter-spacing: 1px; text-transform: uppercase;
+    }
+
+
+    /* ── CATEGORY PILLS ── */
+.categories {
+  display: flex; 
+  gap: 8px;
+  padding: 0 20px 20px;
+  overflow-x: auto;      /* បើកដំណើរការអូសឆ្វេងស្តាំ */
+  flex-wrap: nowrap;     /* បង្ខំឱ្យប៊ូតុងនៅជួរដេកតែមួយ មិនឱ្យធ្លាក់ជួរ (សំខាន់) */
+  scrollbar-width: none; /* លាក់ Scrollbar សម្រាប់ Firefox */
+  -webkit-overflow-scrolling: touch; /* ធ្វើឱ្យការអូសលើទូរស័ព្ទរលូន */
+}
+
+.categories::-webkit-scrollbar { 
+  display: none;         /* លាក់ Scrollbar សម្រាប់ Chrome/Safari */
+}
+
+.cat-pill {
+  flex: 0 0 auto;        /* បញ្ឈប់ប៊ូតុងមិនឱ្យរួមតូច (នេះជាចំណុចដែលធ្វើឱ្យវាមិនដើរ) */
+  white-space: nowrap;   /* ការពារអក្សរកុំឱ្យធ្លាក់ជួរក្នុងប៊ូតុង */
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px; 
+  font-weight: 600;
+  cursor: pointer; 
+  transition: all .2s;
+  border: 1.5px solid var(--cream-dark);
+  background: transparent; 
+  color: var(--text);
+  font-family: 'Kantumruy Pro', sans-serif; /* ប្រើ Font ខ្មែរដែលអ្នកចង់បាន */
+}
+
+.cat-pill.active, .cat-pill:hover {
+  background: var(--green); 
+  color: var(--cream);
+  border-color: var(--green);
+}
+    /* ── PRODUCT GRID ── */
+    .products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px; padding: 0 16px 20px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,.05);
+    }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .product-img {
+      width: 100%; aspect-ratio: 1;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; position: relative;
+    }
+    .product-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--gold); color: var(--green-dark);
+      font-size: 9px; font-weight: 700;
+      padding: 3px 8px; border-radius: 3px;
+      text-transform: uppercase; letter-spacing: .5px;
+      font-family: sans-serif;
+    }
+    .product-badge.new { background: var(--green); color: var(--cream); }
+    .product-info { padding: 10px 12px 12px; }
+    .product-name {
+      font-size: 13px; font-weight: 600;
+      color: var(--text); margin-bottom: 2px; line-height: 1.3;
+    }
+    .product-name-km {
+      font-size: 11px; color: var(--green-light); margin-bottom: 6px;
+    }
+    .product-price-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; font-weight: 600;
+      color: var(--green-dark);
+    }
+    .product-price small { font-size: 11px; font-family: 'Kantumruy Pro', sans-serif; }
+    .add-btn {
+      background: var(--green); color: var(--cream);
+      border: none; width: 26px; height: 26px;
+      border-radius: 50%; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s;
+    }
+    .add-btn:hover { background: var(--green-dark); }
+
+    /* ── FEATURED BANNER ── */
+    .featured-banner {
+      margin: 4px 16px 24px;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      border-radius: 12px;
+      padding: 24px 20px;
+      position: relative; overflow: hidden;
+    }
+    .featured-banner::after {
+      content: 'CG';
+      position: absolute; right: -10px; bottom: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 110px; color: rgba(255,255,255,.05);
+      font-weight: 600; line-height: 1;
+    }
+    .featured-banner h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; color: var(--cream);
+      margin-bottom: 6px; font-weight: 400;
+    }
+    .featured-banner p { font-size: 12px; color: rgba(240,235,224,.7); margin-bottom: 14px; }
+    .featured-banner .btn-primary { flex: none; display: inline-block; padding: 10px 20px; }
+
+    /* ── MAP SECTION ── */
+    .map-section {
+      padding: 0 16px 28px;
+    }
+    .map-box {
+      background: var(--cream);
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--cream-dark);
+    }
+    .map-placeholder {
+      height: 160px;
+      background: linear-gradient(135deg, #c8d8c9 0%, #a8bfaa 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; position: relative;
+    }
+    .map-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.2)' stroke-width='1'%3E%3Cpath d='M0 20h40M20 0v40'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .map-info { padding: 14px 16px; }
+    .map-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .map-info p { font-size: 12px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+    .map-info a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green); color: var(--cream);
+      text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 9px 16px; border-radius: 6px; transition: background .2s;
+    }
+    .map-info a:hover { background: var(--green-dark); }
+
+    /* ── CONTACT / SOCIAL ── */
+    .contact-section {
+      background: var(--cream); padding: 24px 20px; margin-bottom: 0;
+    }
+    .contact-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; margin-bottom: 16px; color: var(--green-dark);
+    }
+    .contact-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .contact-row {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--white); padding: 12px 14px; border-radius: 8px;
+    }
+    .contact-icon { font-size: 18px; width: 24px; text-align: center; }
+    .contact-label { font-size: 11px; color: #888; }
+    .contact-val { font-size: 13px; font-weight: 600; color: var(--text); }
+    .social-row { display: flex; gap: 10px; }
+    .social-btn {
+      flex: 1; padding: 11px 8px;
+      border: none; border-radius: 8px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 6px; transition: opacity .2s;
+    }
+    .social-btn:hover { opacity: .85; }
+    .fb { background: #1877f2; color: #fff; }
+    .tg { background: #229ed9; color: #fff; }
+    .wa { background: #25d366; color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      text-align: center; padding: 20px;
+    }
+    footer .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; color: var(--cream); letter-spacing: -1px;
+    }
+    footer p {
+      font-size: 11px; color: rgba(240,235,224,.5);
+      margin-top: 8px; letter-spacing: 1px;
+    }
+
+    /* ── CART TOAST ── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: var(--green-dark); color: var(--cream);
+      padding: 12px 22px; border-radius: 30px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,.3);
+      transition: transform .3s; z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── BOTTOM NAV ── */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      background: var(--white);
+      border-top: 1px solid var(--cream-dark);
+      display: flex; padding: 8px 0 14px;
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.08);
+    }
+    .bnav-btn {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 3px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 10px; color: #888; transition: color .2s;
+    }
+    .bnav-btn span { font-size: 22px; }
+    .bnav-btn.active { color: var(--green); }
+
+    /* spacing for bottom nav */
+    .page-bottom-pad { height: 80px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="nav-monogram">CG</span>
+      <div class="nav-divider"></div>
+      <span class="nav-name">Clover Ge</span>
+    </div>
+    <div class="nav-icons">
+      <button onclick="openSearch()" title="ស្វែងរក">🔍</button>
+      <button onclick="openCart()" title="កន្ត្រក" style="position:relative">
+        🛒<span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">📍 Pursat, Cambodia</div>
+    <h1>ហាងគ្រប់មុខទំនិញ</h1>
+    <p>ផលិតផលប្រចាំថ្ងៃ ទំនិញស្រស់ថ្មី<br/>ជ្រើសរើស និងប្រគល់ផ្ទះដោយលឿន</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToProducts()">🛍️ ចូលមើលទំនិញ</button>
+      <button class="btn-outline" onclick="openMap()">📍 ទីតាំង</button>
+    </div>
+  </section>
+
+  <!-- LOCATION STRIP -->
+  <div class="location-strip">
+    <span>📍</span>
+    <span>ខេត្ត​ ពោធិ៍សាត់ ·</span>
+    <a href="https://maps.app.goo.gl/rfcKcGqARSgBRaQ27" target="_blank">Google Maps</a>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section-head">
+    <h2>ផលិតផល</h2>
+    <a href="#">មើលទាំងអស់</a>
+  </div>
+  <div class="categories" id="catRow">
+    <button class="cat-pill active" onclick="filterCat('all', this)">ទំនិញទាំងអស់</button>
+    <button class="cat-pill" onclick="filterCat('food', this)">🍱 អាហារ</button>
+    <button class="cat-pill" onclick="filterCat('beauty', this)">💄 សម្អាង</button>
+    <button class="cat-pill" onclick="filterCat('home', this)">🏠 គ្រឿងផ្ទះ</button>
+    <button class="cat-pill" onclick="filterCat('fashion', this)">👗 សម្លៀក</button>
+    <button class="cat-pill" onclick="filterCat('health', this)">💊 សុខភាព</button>
+    <button class="cat-pill" onclick="filterCat('drink', this)">🥤 ភេសជ្ជៈ</button>
+  </div>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products" id="productGrid"></div>
+
+  <!-- FEATURED BANNER -->
+  <div class="featured-banner">
+    <h3>ទំនិញថ្មី<br/>មកដល់ប្រចាំសប្ដាហ៍</h3>
+    <p>ជូនដំណឹងពីទំនិញបន្ថែមរៀងរាល់សប្ដាហ៍<br/>ដើម្បីរក្សាទំនិញល្អ ថ្ងៃជ្រើស</p>
+    <button class="btn-primary" onclick="showToast('📲 ជ្រើស Telegram ដើម្បីទទួលព័ត៌មាន!')">ទំនាក់ទំនង</button>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section" id="mapSection">
+    <div class="section-head" style="padding-left:0;padding-right:0">
+      <h2>ទីតាំងហាង</h2>
+    </div>
+    <div class="map-box">
+      <div class="map-placeholder">🗺️</div>
+      <div class="map-info">
+        <h4>Clover Ge — ខេត្ត​ ពោធិ៍សាត់</h4>
+        <p>ពោធិ៍ព្រឹក · ខេត្ត​ ពោធិ៍សាត់<br/>បើក: ម៉ោង 7:00 – 20:00 ជារៀងរាល់ថ្ងៃ</p>
+        <a href="https://maps.app.goo.gl/rfcKcGqARSgBRaQ27" target="_blank">
+          📍 បើក Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <h2>ទំនាក់ទំនង</h2>
+    <div class="contact-grid">
+      <div class="contact-row">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">លេខទូរស័ព្ទ</div>
+          <div class="contact-val">+855 0969102747</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">អាសយដ្ឋាន</div>
+          <div class="contact-val">ខេត្ត ពោធិ៍សាត់, Cambodia</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="contact-icon">⏰</span>
+        <div>
+          <div class="contact-label">ម៉ោងបើកដំណើរការ</div>
+          <div class="contact-val">07:00 – 20:00 ជារៀងរាល់ថ្ងៃ</div>
+        </div>
+      </div>
+    </div>
+    <div class="social-row">
+      <button class="social-btn fb">📘 Facebook</button>
+      <button class="social-btn tg">✈️ Telegram</button>
+      <button class="social-btn wa">💬 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">CG</div>
+    <p>CLOVER GE · ខេត្ត​ ពោធិ៍សាត់ · © 2025</p>
+  </footer>
+
+  <div class="page-bottom-pad"></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" onclick="scrollToTop()"><span>🏠</span>ទំព័រដើម</button>
+    <button class="bnav-btn" onclick="scrollToProducts()"><span>🛍️</span>ទំនិញ</button>
+    <button class="bnav-btn" onclick="openSearch()"><span>🔍</span>ស្វែងរក</button>
+    <button class="bnav-btn" onclick="openMap()"><span>📍</span>ទីតាំង</button>
+    <button class="bnav-btn" onclick="openCart()"><span>🛒</span>កន្ត្រក</button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── PRODUCT DATA ──
+    const products = [
+      { id:1, name:'ម្សៅ​លក់ | Rice Flour', km:'ម្សៅ​អង្ករ', price:'$1.50', cat:'food', emoji:'🌾', badge:'ពេញនិយម' },
+      { id:2, name:'គ្រឿងទេស Mix', km:'គ្រឿងទេសសម្រស់', price:'$3.00', cat:'food', emoji:'🌶️', badge:'new' },
+      { id:3, name:'Skin Cream', km:'គ្រឿងលាបខ្លួន', price:'$5.50', cat:'beauty', emoji:'✨', badge:'' },
+      { id:4, name:'ផ្កាឈូក Soap', km:'សាប៊ូផ្កា', price:'$2.00', cat:'beauty', emoji:'🌸', badge:'new' },
+      { id:5, name:'Pillow Cover', km:'គ្របខ្នើយ', price:'$4.00', cat:'home', emoji:'🛏️', badge:'' },
+      { id:6, name:'ចានថ្ម | Plate Set', km:'ចានមុខ​ ២', price:'$6.00', cat:'home', emoji:'🍽️', badge:'ពេញនិយម' },
+      { id:7, name:'ខ្នប Scarf', km:'ខ្នប​ ផ្លូវ', price:'$7.00', cat:'fashion', emoji:'🧣', badge:'' },
+      { id:8, name:'Vitamin C', km:'វីតាមីន C', price:'$8.50', cat:'health', emoji:'💊', badge:'new' },
+      { id:9, name:'Herbal Tea', km:'តែ​ ប្រភព​ ធម្មជាតិ', price:'$3.50', cat:'drink', emoji:'🍵', badge:'ពេញនិយម' },
+      { id:10, name:'Coconut Water', km:'ទឹក​ ដូង', price:'$1.00', cat:'drink', emoji:'🥥', badge:'' },
+      { id:11, name:'Shampoo Natural', km:'ស្រេ​ ឆ្នាំង​ ធម្មជាតិ', price:'$4.50', cat:'beauty', emoji:'🧴', badge:'' },
+      { id:12, name:'អង្ករ​ ខ្មែរ | Jasmine Rice', km:'អង្ករ​ ម្លិះ', price:'$2.50', cat:'food', emoji:'🍚', badge:'ពេញនិយម' },
+    ];
+
+    let cart = 0;
+    let currentCat = 'all';
+
+    function renderProducts(cat) {
+      const grid = document.getElementById('productGrid');
+      const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card" onclick="addToCart('${p.name}')">
+          <div class="product-img">
+            ${p.emoji}
+            ${p.badge ? `<span class="product-badge ${p.badge==='new'?'new':''}">${p.badge}</span>` : ''}
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-name-km">${p.km}</div>
+            <div class="product-price-row">
+              <span class="product-price">${p.price}</span>
+              <button class="add-btn" onclick="event.stopPropagation(); addToCart('${p.name}')">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function addToCart(name) {
+      cart++;
+      document.getElementById('cartCount').textContent = cart;
+      showToast(`✅ បានបន្ថែម: ${name}`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function scrollToProducts() {
+      document.getElementById('productGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openMap() {
+      document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth' });
+    }
+    function openCart() { showToast(`🛒 កន្ត្រក: ${cart} ផលិតផល`); }
+    function openSearch() { showToast('🔍 មុខងារស្វែងរក — នឹងមកដល់ឆាប់ៗ!'); }
+
+    // Init
+    renderProducts('all');
+  </script>
+</body>
+</html>
